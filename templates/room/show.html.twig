@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Room #{{ room.id }}{% endblock %}
+
+{% block body %}
+<div class="container-xl mt-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h4 mb-0">{{ room.name }}</h1>
+            <small class="text-muted">
+                Room #{{ room.id }}
+            </small>
+        </div>
+
+        <a href="{{ path('app_room_index') }}" class="btn btn-outline-secondary btn-sm">
+            ← Back to list
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Details -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+
+                    <table class="table mb-0 align-middle">
+                        <tbody>
+
+                            <tr>
+                                <th class="ps-4 text-muted small text-uppercase">
+                                    Name
+                                </th>
+                                <td class="fw-medium">
+                                    {{ room.name }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th class="ps-4 text-muted small text-uppercase">
+                                    Capacity
+                                </th>
+                                <td>
+                                    {{ room.capacity }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th class="ps-4 text-muted small text-uppercase">
+                                    Description
+                                </th>
+                                <td class="text-muted">
+                                    {{ room.description ?: '—' }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th class="ps-4 text-muted small text-uppercase">
+                                    Type
+                                </th>
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        {{ room.type.value }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        {% if is_granted('ROLE_ADMIN') %}
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+
+                    <h6 class="text-uppercase text-muted small mb-3">
+                        Actions
+                    </h6>
+
+                    <div class="d-grid gap-2">
+                        <a
+                            href="{{ path('app_room_edit', {'id': room.id}) }}"
+                            class="btn btn-outline-primary"
+                        >
+                            Edit room
+                        </a>
+
+                        {{ include('room/_delete_form.html.twig') }}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

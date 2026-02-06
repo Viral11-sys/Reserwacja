@@ -1,0 +1,96 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rooms{% endblock %}
+
+{% block body %}
+<div class="container-xl mt-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h4 mb-0">Rooms</h1>
+            <small class="text-muted">Manage available rooms</small>
+        </div>
+
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_room_new') }}" class="btn btn-primary">
+                <i class="bi bi-plus-lg me-1"></i>
+                New room
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- Table card -->
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="border-bottom">
+                    <tr class="text-muted small text-uppercase">
+                        <th class="ps-4">ID</th>
+                        <th>Name</th>
+                        <th>Capacity</th>
+                        <th>Description</th>
+                        <th>Type</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for room in rooms %}
+                    <tr>
+                        <td class="ps-4 fw-semibold">
+                            #{{ room.id }}
+                        </td>
+
+                        <td class="fw-medium">
+                            {{ room.name }}
+                        </td>
+
+                        <td>
+                            {{ room.capacity }}
+                        </td>
+
+                        <td class="text-muted small">
+                            {{ room.description ?: '—' }}
+                        </td>
+
+                        <td>
+                            <span class="badge bg-secondary">
+                                {{ room.type.value }}
+                            </span>
+                        </td>
+
+                        <td class="text-end pe-4">
+                            <div class="btn-group btn-group-sm">
+                                <a
+                                    href="{{ path('app_room_show', {'id': room.id}) }}"
+                                    class="btn btn-outline-secondary"
+                                >
+                                    View
+                                </a>
+
+                                {% if is_granted('ROLE_ADMIN') %}
+                                    <a
+                                        href="{{ path('app_room_edit', {'id': room.id}) }}"
+                                        class="btn btn-outline-primary"
+                                    >
+                                        Edit
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            No rooms yet
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
